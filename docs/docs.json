@@ -1491,6 +1491,51 @@
                     ]
                   },
                   {
+                    "group": "Каталог",
+                    "icon": "package",
+                    "pages": [
+                      {
+                        "group": "Товары",
+                        "pages": [
+                          "ru/user/products/products",
+                          "ru/user/products/adding-products",
+                          "ru/user/products/variants",
+                          "ru/user/products/options",
+                          "ru/user/products/media",
+                          "ru/user/products/import-and-export",
+                          "ru/user/products/import-template",
+                          "ru/user/products/custom-product-fields"
+                        ]
+                      },
+                      {
+                        "group": "Категории и подборки",
+                        "pages": [
+                          "ru/user/products/categories",
+                          "ru/user/products/collections"
+                        ]
+                      },
+                      {
+                        "group": "Каталоги и цены",
+                        "pages": [
+                          "ru/user/catalogs/catalogs",
+                          "ru/user/pricing/price-lists"
+                        ]
+                      },
+                      {
+                        "group": "Переводы",
+                        "pages": [
+                          "ru/user/translations/translations"
+                        ]
+                      },
+                      {
+                        "group": "Запасы",
+                        "pages": [
+                          "ru/user/inventory/stock-levels"
+                        ]
+                      }
+                    ]
+                  },
+                  {
                     "group": "Настройки",
                     "icon": "settings",
                     "pages": [
@@ -1500,7 +1545,8 @@
                         "pages": [
                           "ru/user/settings/store-details",
                           "ru/user/settings/emails",
-                          "ru/user/settings/sales-channels"
+                          "ru/user/settings/sales-channels",
+                          "ru/user/settings/custom-fields"
                         ]
                       },
                       {
@@ -1519,7 +1565,8 @@
                         "icon": "truck",
                         "pages": [
                           "ru/user/settings/delivery-profiles",
-                          "ru/user/settings/locations"
+                          "ru/user/settings/locations",
+                          "ru/user/settings/product-types"
                         ]
                       },
                       {
