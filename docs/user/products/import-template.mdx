@@ -108,7 +108,7 @@ Columns of the same kind expect the same format.
 | `image1_src` and the others | A full web address the store can fetch the image from. |
 | Option and category columns | The value as it appears in your store, or a new one, which is created as the line is imported. |
 
-<Warning>Check your price and count columns before you upload. A price written with a comma for the decimal mark, such as `12,50`, is read as 1250.00, and a word in a price or count column is read as 0.</Warning>
+<Warning>Write prices and other decimal values with a dot, such as `12.50`. A price such as `12,50` or `not-a-price` fails its row instead of being converted to a different amount. Inventory counts still need whole-number digits: nonnumeric text in `inventory_count` is read as 0. Review the failed rows after importing.</Warning>
 
 ## How the Template's Columns Are Matched on Upload
 
