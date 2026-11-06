@@ -54,6 +54,61 @@ RSpec.describe Spree::Export, :job, type: :model do
       expect { export.generate }.to have_enqueued_job(ActionMailer::MailDeliveryJob)
     end
 
+    context 'when the store authors its products in Russian' do
+      let(:store) { create(:store, default_locale: 'ru') }
+      let(:translation_export) do
+        Spree::Exports::ProductTranslations.create!(
+          store: store, user: nil, format: 'csv', search_params: search_params
+        )
+      end
+
+      before do
+        allow(store).to receive(:supported_locales_list).and_return(%w[ru en])
+        Spree::Current.set(store: store, content_locale: 'ru') do
+          Mobility.with_locale(:ru) do
+            product = create(:product, store: store, name: 'Чайник', slug: 'russian-kettle')
+            product.upsert_translations('en' => { 'name' => 'Kettle', 'slug' => 'english-kettle' })
+          end
+        end
+      end
+
+      shared_examples 'an export of the English translation' do
+        it 'writes the translated text with the original product slug and restores the caller locale' do
+          Spree::Current.set(content_locale: 'en') do
+            Mobility.with_locale(:en) do
+              translation_export.generate
+
+              rows = CSV.parse(translation_export.attachment.download, headers: true).map(&:to_h)
+              expect(rows.size).to eq(1)
+              expect(rows.first).to include('slug' => 'russian-kettle', 'locale' => 'en', 'name' => 'Kettle')
+              expect(Spree::Current.content_locale).to eq('en')
+              expect(Mobility.locale).to eq(:en)
+            end
+          end
+        end
+      end
+
+      include_examples 'an export of the English translation'
+
+      context 'with a filter on the original product name' do
+        let(:search_params) { { name_cont: 'Чайник' }.to_json }
+
+        include_examples 'an export of the English translation'
+      end
+
+      it 'restores the caller locale if generating the file fails' do
+        allow(translation_export).to receive(:generate_csv).and_raise(IOError, 'Export failed')
+
+        Spree::Current.set(content_locale: 'en') do
+          Mobility.with_locale(:en) do
+            expect { translation_export.generate }.to raise_error(IOError, 'Export failed')
+            expect(Spree::Current.content_locale).to eq('en')
+            expect(Mobility.locale).to eq(:en)
+          end
+        end
+      end
+    end
+
     context 'when the export has no user (created via secret API key)' do
       let(:export) { build(:product_export, store: store, user: nil, format: 'csv') }
 

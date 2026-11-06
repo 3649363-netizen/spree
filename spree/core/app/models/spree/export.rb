@@ -114,12 +114,13 @@ module Spree
 
     def generate
       # An export runs in a job, where nothing has named a store. Scopes that
-      # read the current one — the product search's custom-field arm, address
-      # validation — would otherwise answer for the default store rather than
-      # the one whose records are being exported.
-      Spree::Current.set(store: store) do
-        send(:"generate_#{format}")
-        handle_attachment
+      # read the current one — including the language of untranslated product
+      # columns — must use this store, just as the admin listing does.
+      Spree::Current.set(store: store, content_locale: store.default_locale) do
+        Mobility.with_locale(store.default_locale) do
+          send(:"generate_#{format}")
+          handle_attachment
+        end
       end
 
       send_export_done_email
