@@ -10,6 +10,8 @@
 ·
 [Documentation](https://spreecommerce.org/docs/)
 ·
+[Документация на русском](https://3649363-netizen.github.io/spree/)
+·
 [Free Sandbox](https://console.spree.sh)
 ·
 [API](https://spreecommerce.org/docs/api-reference/)
