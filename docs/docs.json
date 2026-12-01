@@ -1491,6 +1491,30 @@
                     ]
                   },
                   {
+                    "group": "Заказы",
+                    "pages": [
+                      "ru/user/orders/orders",
+                      "ru/user/orders/processing-orders",
+                      "ru/user/orders/draft-orders",
+                      "ru/user/orders/returns",
+                      "ru/user/orders/exchanges",
+                      "ru/user/orders/claims"
+                    ]
+                  },
+                  {
+                    "group": "Продавцы",
+                    "pages": [
+                      "ru/user/sellers/sellers",
+                      "ru/user/sellers/onboarding",
+                      "ru/user/sellers/seller-panel",
+                      "ru/user/sellers/products",
+                      "ru/user/sellers/orders",
+                      "ru/user/sellers/commission-rates",
+                      "ru/user/sellers/transfers",
+                      "ru/user/sellers/payouts"
+                    ]
+                  },
+                  {
                     "group": "Каталог",
                     "icon": "package",
                     "pages": [
@@ -1530,7 +1554,10 @@
                       {
                         "group": "Запасы",
                         "pages": [
-                          "ru/user/inventory/stock-levels"
+                          "ru/user/inventory/stock-levels",
+                          "ru/user/inventory/stock-transfers",
+                          "ru/user/inventory/purchase-orders",
+                          "ru/user/inventory/suppliers"
                         ]
                       }
                     ]
@@ -1545,6 +1572,7 @@
                         "pages": [
                           "ru/user/settings/store-details",
                           "ru/user/settings/emails",
+                          "ru/user/settings/policies",
                           "ru/user/settings/sales-channels",
                           "ru/user/settings/custom-fields"
                         ]
@@ -1566,6 +1594,8 @@
                         "pages": [
                           "ru/user/settings/delivery-profiles",
                           "ru/user/settings/locations",
+                          "ru/user/settings/package-types",
+                          "ru/user/settings/returns-and-reasons",
                           "ru/user/settings/product-types"
                         ]
                       },
@@ -1585,6 +1615,36 @@
                           "ru/user/settings/roles"
                         ]
                       }
+                    ]
+                  },
+                  {
+                    "group": "Покупатели",
+                    "pages": [
+                      "ru/user/customers/customers",
+                      "ru/user/customers/customer-profile"
+                    ]
+                  },
+                  {
+                    "group": "Акции",
+                    "pages": [
+                      "ru/user/promotions/create-a-promotion",
+                      "ru/user/promotions/promotion-rules",
+                      "ru/user/promotions/promotion-actions"
+                    ]
+                  },
+                  {
+                    "group": "Отчёты",
+                    "pages": [
+                      "ru/user/reports/reports"
+                    ]
+                  },
+                  {
+                    "group": "Руководства по настройке",
+                    "pages": [
+                      "ru/user/how-to/multiple-languages",
+                      "ru/user/how-to/multi-currency-pricing",
+                      "ru/user/how-to/multi-region-pricing",
+                      "ru/user/security"
                     ]
                   }
                 ]
