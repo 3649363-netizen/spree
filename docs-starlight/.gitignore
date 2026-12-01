@@ -3,3 +3,5 @@ dist/
 .astro/
 src/content/docs/
 public/images/
+
+!package-lock.json
