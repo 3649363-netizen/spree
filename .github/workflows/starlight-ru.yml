@@ -1,0 +1,62 @@
+name: Publish Russian Starlight documentation
+
+on:
+  push:
+    branches: [docs/starlight-ru-pilot]
+    paths:
+      - ".github/workflows/starlight-ru.yml"
+      - "docs-starlight/**"
+      - "docs/docs.json"
+      - "docs/ru/user/**"
+      - "docs/images/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: starlight-ru-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: docs-starlight/package-lock.json
+      - run: npm ci
+        working-directory: docs-starlight
+      - run: npm run build
+        working-directory: docs-starlight
+      - name: Verify Russian pages and search index
+        working-directory: docs-starlight
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { access, readFile } from 'node:fs/promises';
+          import { guides } from './navigation.mjs';
+
+          for (const slug of guides) await access('dist/' + slug + '/index.html');
+          const index = JSON.parse(await readFile('dist/pagefind/pagefind-entry.json', 'utf8'));
+          assert.equal(index.languages.ru.page_count, guides.size);
+          JS
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: docs-starlight/dist
+
+  deploy:
+    if: github.repository == '3649363-netizen/spree' && github.ref == 'refs/heads/docs/starlight-ru-pilot'
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5.0.1
+        id: deployment
