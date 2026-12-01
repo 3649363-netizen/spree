@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="ru" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Заказы | Документация Spree 6.0.2</title><link rel="canonical" href="https://3649363-netizen.github.io/spree/ru/user/orders/orders/"/><link rel="sitemap" href="/spree/sitemap-index.xml"/><link rel="shortcut icon" href="/spree/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.13"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="Заказы"/><meta property="og:type" content="article"/><meta property="og:url" content="https://3649363-netizen.github.io/spree/ru/user/orders/orders/"/><meta property="og:locale" content="ru"/><meta property="og:description" content="Найдите заказ в Spree Commerce, проверьте оплату и отгрузку или выгрузите список в CSV."/><meta property="og:site_name" content="Документация Spree 6.0.2"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Найдите заказ в Spree Commerce, проверьте оплату и отгрузку или выгрузите список в CSV."/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/spree/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/spree/_astro/common.Bs1K5NNA.css"><script type="module" src="/spree/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Перейти к содержимому</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/spree/" class="site-title sl-flex" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Документация Spree 6.0.2</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Поиск&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Поиск" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Поиск</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Поиск" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Отменить</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/spree/_astro/Search.astro_astro_type_script_index_0_lang.BlLzAvc8.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Выберите тему</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Тёмная</option><option value="light" data-astro-cid-2z5xp7gb>Светлая</option><option value="auto" selected data-astro-cid-2z5xp7gb>Авто</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Основное" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Меню</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0ucca0a" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/spree/ru/user/user-quickstart-guide/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Быстрый запуск</span></a></li><li data-astro-cid-rmhv4bp6><a href="/spree/ru/user/orders/orders/" aria-current="page" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Заказы</span></a></li><li data-astro-cid-rmhv4bp6><a href="/spree/ru/user/sellers/commission-rates/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Ставки комиссии</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Выберите тему</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Тёмная</option><option value="light" data-astro-cid-2z5xp7gb>Светлая</option><option value="auto" selected data-astro-cid-2z5xp7gb>Авто</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>На этой странице<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Обзор</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#просмотр-и-поиск-заказов" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Просмотр и поиск заказов</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#статусы-оплаты-и-выполнения" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Статусы оплаты и выполнения</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#экспорт-заказов" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Экспорт заказов</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#карточка-заказа" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Карточка заказа</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#сводка-заказа" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Сводка заказа</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#дополнительные-материалы" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Дополнительные материалы</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/spree/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">На этой странице</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Обзор</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#просмотр-и-поиск-заказов" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Просмотр и поиск заказов</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#статусы-оплаты-и-выполнения" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Статусы оплаты и выполнения</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#экспорт-заказов" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Экспорт заказов</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#карточка-заказа" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Карточка заказа</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#сводка-заказа" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Сводка заказа</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#дополнительные-материалы" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Дополнительные материалы</span></a></li></ul></nav></starlight-toc><script type="module" src="/spree/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="ru" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Заказы</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>Откройте <strong>Заказы</strong> в панели оператора. В списке видны покупатель, канал продаж, оплата и состояние отгрузки. Чтобы оформить заказ от имени покупателя, нажмите <strong>Новый заказ</strong> (<strong>New Order</strong>).</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="просмотр-и-поиск-заказов">Просмотр и поиск заказов</h2><a class="sl-anchor-link" href="#просмотр-и-поиск-заказов"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Заголовок раздела «Просмотр и поиск заказов»</span></a></div>
+<p><img src="/spree/images/ru/user/orders/orders/1-orders-overview.png" alt="Список заказов с кнопкой «Новый заказ»"></p>
+<p>Новые заказы находятся вверху списка. Нажмите номер заказа, чтобы открыть его карточку. Наведите указатель на дату, чтобы увидеть точное время. В остальных столбцах показаны покупатель, канал продаж, оплата, выполнение, количество товаров, сумма и продавец. У собственных заказов магазина в столбце продавца отображается прочерк.</p>
+<p>Через меню столбцов можно добавить номер заказа на закупку, валюту, теги, дату создания и дату изменения. Список можно сортировать по столбцам.</p>
+<p>Поиск работает по номеру заказа, номеру заказа на закупку, адресу электронной почты, имени и фамилии покупателя. Для поиска заказов с конкретным товаром добавьте фильтр по артикулу (SKU).</p>
+<p>Например, в тестовом магазине поиск по номеру <code dir="auto">R1008</code> показал заказ со статусами <strong>Оплачен</strong> и <strong>Не отгружен</strong>. Если выгрузить <strong>Текущий фильтр</strong>, в CSV попадут позиции найденного заказа.</p>
+<p>Рядом с поиском доступны фильтры по дате, оплате и выполнению. В дополнительных фильтрах можно указать покупателя, канал, сумму, номер заказа на закупку, валюту, продавца, теги, имя, артикул или дату создания и изменения. Выбранные условия сохраняются в адресе страницы, поэтому список можно добавить в закладки.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="статусы-оплаты-и-выполнения">Статусы оплаты и выполнения</h2><a class="sl-anchor-link" href="#статусы-оплаты-и-выполнения"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Заголовок раздела «Статусы оплаты и выполнения»</span></a></div>
+<p>Spree рассчитывает статусы по данным заказа.</p>
+<table>
+<thead>
+<tr>
+<th>Статус оплаты</th>
+<th>Что означает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Не оплачен</td>
+<td>Платёж ещё не авторизован и деньги не списаны.</td>
+</tr>
+<tr>
+<td>Авторизован</td>
+<td>Сумма зарезервирована до списания.</td>
+</tr>
+<tr>
+<td>Частично оплачен</td>
+<td>Списана часть суммы.</td>
+</tr>
+<tr>
+<td>Оплачен</td>
+<td>Полная сумма списана.</td>
+</tr>
+<tr>
+<td>Частично возвращён</td>
+<td>Покупателю вернули часть списанной суммы.</td>
+</tr>
+<tr>
+<td>Возвращён</td>
+<td>Покупателю вернули всю списанную сумму.</td>
+</tr>
+<tr>
+<td>Переплата</td>
+<td>Списано больше итоговой суммы заказа.</td>
+</tr>
+<tr>
+<td>Аннулирован</td>
+<td>Платёж аннулирован при отмене заказа.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Статус выполнения</th>
+<th>Что означает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Не отгружен</td>
+<td>Ни одна посылка не отправлена.</td>
+</tr>
+<tr>
+<td>Частично отгружен</td>
+<td>Отправлена часть посылок.</td>
+</tr>
+<tr>
+<td>Отгружен</td>
+<td>Все посылки отмечены как отправленные.</td>
+</tr>
+<tr>
+<td>Доставлен</td>
+<td>Все посылки получены.</td>
+</tr>
+<tr>
+<td>Под заказ</td>
+<td>Заказ ожидает поступления товара.</td>
+</tr>
+<tr>
+<td>Отменён</td>
+<td>Заказ отменён, зарезервированный товар снова доступен для продажи.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="экспорт-заказов">Экспорт заказов</h2><a class="sl-anchor-link" href="#экспорт-заказов"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Заголовок раздела «Экспорт заказов»</span></a></div>
+<ol>
+<li>Если нужна часть заказов, сначала настройте фильтры.</li>
+<li>Нажмите <strong>Экспортировать</strong>.</li>
+<li>Выберите <strong>Текущий фильтр</strong> или <strong>Все записи</strong>.</li>
+<li>Подтвердите экспорт. CSV скачается после подготовки. Если подготовка затянется, Spree также отправит ссылку по электронной почте.</li>
+</ol>
+<p><img src="/spree/images/ru/user/orders/orders/2-export-current-filter.png" alt="Окно экспорта CSV с одной записью по текущему фильтру"></p>
+<aside aria-label="Заметка" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Заметка</p><div class="starlight-aside__content"><p>В файле отдельная строка для каждого товара в заказе. Если товаров несколько, итоговые суммы заказа повторяются в каждой строке.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="карточка-заказа">Карточка заказа</h2><a class="sl-anchor-link" href="#карточка-заказа"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Заголовок раздела «Карточка заказа»</span></a></div>
+<p>В заголовке видны номер заказа и статусы оплаты и выполнения.</p>
+<table>
+<thead>
+<tr>
+<th>Карточка</th>
+<th>Что в ней находится</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Отправления</td>
+<td>Статус каждой посылки, склад, способ доставки, позиции и количества.</td>
+</tr>
+<tr>
+<td>Платежи</td>
+<td>Номер, способ оплаты, статус и сумма каждого платежа.</td>
+</tr>
+<tr>
+<td>Возвраты, обмены и претензии</td>
+<td>Отдельные операции после продажи и их статусы.</td>
+</tr>
+<tr>
+<td>Налоги</td>
+<td>Расчёт по адресу заказа и применённым ставкам.</td>
+</tr>
+<tr>
+<td>Скидки и сборы</td>
+<td>Суммы, вычтенные из стоимости или добавленные к ней, и причины корректировок.</td>
+</tr>
+<tr>
+<td>Покупатель и адреса</td>
+<td>Покупатель, адрес доставки и платёжный адрес.</td>
+</tr>
+<tr>
+<td>Скидки и кредит</td>
+<td>Применённый код скидки и возможность добавить подарочную карту.</td>
+</tr>
+<tr>
+<td>Заказ на закупку</td>
+<td>Номер, по которому покупатель сверяет свою документацию.</td>
+</tr>
+<tr>
+<td>Особые указания и внутренняя заметка</td>
+<td>Указания покупателя для доставки и сведения, доступные сотрудникам.</td>
+</tr>
+<tr>
+<td>Теги и дополнительные поля</td>
+<td>Метки для поиска заказов и поля, настроенные магазином.</td>
+</tr>
+<tr>
+<td>Сводка и метаданные</td>
+<td>Итоги заказа и данные интеграций. Доступны для просмотра.</td>
+</tr>
+</tbody>
+</table>
+<p>Заказ маркетплейса дополнительно показывает комиссию и начисления продавцу.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="сводка-заказа">Сводка заказа</h2><a class="sl-anchor-link" href="#сводка-заказа"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Заголовок раздела «Сводка заказа»</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Строка или группа строк</th>
+<th>Что она показывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Автор, дата создания и дата оформления</td>
+<td>Кто создал заказ и когда. У черновика дата оформления появляется после подтверждения.</td>
+</tr>
+<tr>
+<td>Канал продаж, рынок, язык и валюта</td>
+<td>Где оформили заказ, в какой валюте он оплачен и на каком языке отправляются письма. Рынок определяет валюту и порядок расчёта налога.</td>
+</tr>
+<tr>
+<td>Стоимость товаров</td>
+<td>Сумма по товарам до доставки, налогов и других корректировок.</td>
+</tr>
+<tr>
+<td>Доставка</td>
+<td>Сколько покупатель платит за доставку.</td>
+</tr>
+<tr>
+<td>Акции</td>
+<td>Сумма скидки по акции или купону.</td>
+</tr>
+<tr>
+<td>Корректировки</td>
+<td>Общая сумма применённых налогов, скидок и сборов сверх стоимости товаров и доставки.</td>
+</tr>
+<tr>
+<td>Дополнительный налог</td>
+<td>Налог, начисленный сверх цен.</td>
+</tr>
+<tr>
+<td>Итог</td>
+<td>Полная сумма заказа.</td>
+</tr>
+<tr>
+<td>Сумма платежей</td>
+<td>Сколько фактически списано.</td>
+</tr>
+<tr>
+<td>Остаток к оплате</td>
+<td>Сумма, которую ещё предстоит получить. Авторизация без списания не уменьшает остаток.</td>
+</tr>
+</tbody>
+</table>
+<p>Строки появляются по мере применимости. Например, если единственная корректировка — дополнительный налог, строка корректировок повторяет его сумму. При расчёте итога налог учитывается один раз.</p>
+<p>Для отменённого заказа видны дата, сотрудник и, если они указаны, причина и примечание. В заказах маркетплейса отдельно показываются сбор площадки и его общая сумма.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="дополнительные-материалы">Дополнительные материалы</h2><a class="sl-anchor-link" href="#дополнительные-материалы"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Заголовок раздела «Дополнительные материалы»</span></a></div>
+<ul>
+<li><a href="https://spree-ru-za100lompro.mintlify.site/ru/user/orders/processing-orders">Обработка заказов</a></li>
+<li><a href="https://spree-ru-za100lompro.mintlify.site/ru/user/orders/draft-orders">Черновики заказов</a></li>
+<li><a href="https://spree-ru-za100lompro.mintlify.site/ru/user/orders/returns">Возвраты</a>, <a href="https://spree-ru-za100lompro.mintlify.site/ru/user/orders/exchanges">обмены</a> и <a href="https://spree-ru-za100lompro.mintlify.site/ru/user/orders/claims">претензии</a></li>
+<li><a href="https://spree-ru-za100lompro.mintlify.site/ru/user/settings/custom-fields">Дополнительные поля</a></li>
+</ul></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/spree/ru/user/user-quickstart-guide/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Предыдущая<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Быстрый запуск</span></span></a><a href="/spree/ru/user/sellers/commission-rates/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Следующая<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Ставки комиссии</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
