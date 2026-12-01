@@ -1,0 +1,15 @@
+{
+  "name": "spree-starlight-ru-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node sync-guides.mjs && astro build",
+    "dev": "node sync-guides.mjs && astro dev",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.13"
+  }
+}
