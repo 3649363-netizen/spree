@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { gotoIndex, login } from './helpers'
+import { adminRequest, gotoIndex, login, switchAdminLocale } from './helpers'
 import { createProduct } from './products-helpers'
 
 const TRANSLATIONS_PATH = (storeId: string) => `/${storeId}/products/translations`
@@ -52,6 +53,76 @@ async function seedProductWithPlainDescriptionTranslation(
 // (default_locale de) market (see global-setup), so `de` is available as a
 // non-default translation locale and the translations editor renders.
 test.describe('product translations', () => {
+  test('exports translated text with the original slug when the store language is Russian', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    const restoreAdminLocale = await switchAdminLocale(page, 'en')
+    const creds = await login(page)
+    const markets = await adminRequest<{
+      data: { id: string; default: boolean; default_locale: string; supported_locales: string[] }[]
+    }>(page, creds, 'get', '/markets')
+    const market = markets.data.find((item) => item.default)
+    expect(market).toBeDefined()
+    const marketPath = `/markets/${market!.id}`
+    let productId: string | undefined
+
+    try {
+      await adminRequest(page, creds, 'patch', marketPath, {
+        default_locale: 'ru',
+        supported_locales: [...new Set([...market!.supported_locales, 'ru', 'en'])],
+      })
+
+      const suffix = Date.now()
+      const name = `Чайник для экспорта ${suffix}`
+      const translated = `Translated kettle ${suffix}`
+      const sourceSlug = `export-source-${suffix}`
+      await createProduct(page, creds.store_id, name)
+      productId = page.url().split('/').pop()
+      await page.getByLabel(/^slug$/i).fill(sourceSlug)
+      await page.getByRole('button', { name: /^save product$/i }).click()
+      await expect(page.getByText(/product saved/i)).toBeVisible()
+
+      await page.getByRole('button', { name: /manage translations/i }).click()
+      const editor = page.getByRole('dialog')
+      if (!(await editor.getByLabel('name en', { exact: true }).isVisible())) {
+        await editor.getByRole('combobox').click()
+        await page.getByRole('option', { name: /^english$/i }).click()
+      }
+      await editor.getByLabel('name en', { exact: true }).fill(translated)
+      await editor.getByRole('button', { name: /^save translations$/i }).click()
+      await expect(page.getByText(/translations saved/i)).toBeVisible()
+      await editor.getByRole('button', { name: /^close$/i }).click()
+
+      await gotoIndex(page, TRANSLATIONS_PATH(creds.store_id), /^import$/i)
+      await coverageSearch(page).fill(name)
+      await expect(page.getByRole('row', { name: new RegExp(name) })).toBeVisible()
+      await page.getByRole('button', { name: /^export$/i }).click()
+      const dialog = page.getByRole('dialog')
+      await dialog.getByText('Current filter', { exact: true }).click()
+      const download = page.waitForEvent('download', { timeout: 60_000 })
+      await dialog.getByRole('button', { name: /^export$/i }).click()
+      const file = await download
+      const csv = readFileSync((await file.path()) as string, 'utf8')
+      expect(csv).toContain('slug,locale,name,description,meta_title,meta_description')
+      expect(csv).toContain(`${sourceSlug},en,${translated},`)
+      expect(csv).not.toContain(name)
+    } finally {
+      try {
+        if (productId) await adminRequest(page, creds, 'delete', `/products/${productId}`)
+      } finally {
+        try {
+          await adminRequest(page, creds, 'patch', marketPath, {
+            default_locale: market!.default_locale,
+            supported_locales: market!.supported_locales,
+          })
+        } finally {
+          await restoreAdminLocale()
+        }
+      }
+    }
+  })
+
   test('translates a product name into a non-default locale', async ({ page }) => {
     const creds = await login(page)
 

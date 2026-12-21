@@ -64,8 +64,10 @@ function storedLocale(): string | null {
   return readStorage(ADMIN_LOCALE_STORAGE_KEY)
 }
 
+const defaultUiLocale = import.meta.env.VITE_DEFAULT_UI_LOCALE === 'ru' ? 'ru' : 'en'
+
 function readStoredLocale(): string {
-  return storedLocale() || 'en'
+  return storedLocale() || defaultUiLocale
 }
 
 /**
@@ -112,7 +114,7 @@ export function reconcileStoreDefaultLocale(
     // drop it so the UI reverts to the app default ('en').
     clearStorage(ADMIN_LOCALE_STORAGE_KEY)
     clearStorage(ADMIN_LOCALE_AUTO_STORE_KEY)
-    if (current !== 'en') reloadSoon()
+    if (current !== defaultUiLocale) reloadSoon()
   }
 }
 

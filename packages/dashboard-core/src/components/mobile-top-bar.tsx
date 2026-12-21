@@ -57,7 +57,7 @@ export function MobileTopBar({
     // The top inset clears the status bar when the app runs installed, edge
     // to edge; in the browser it is zero.
     <div className="sticky top-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-top,0px))] shrink-0 items-center gap-1 border-b border-border bg-card px-2 pt-[env(safe-area-inset-top,0px)] md:hidden">
-      <SidebarTrigger className="size-11 shrink-0 text-muted-foreground hover:bg-accent hover:text-foreground" />
+      <SidebarTrigger aria-label={t('admin.a11y.toggle_sidebar')} className="size-11 shrink-0 text-muted-foreground hover:bg-accent hover:text-foreground" />
 
       {isLoading ? (
         // Takes the name's `flex-1` slot so the controls after it don't
