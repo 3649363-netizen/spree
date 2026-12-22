@@ -40,6 +40,46 @@ RSpec.describe 'Admin MCP endpoint', type: :request do
     post_rpc(method, params, headers: { 'Authorization' => "Bearer #{raw_token}" })
   end
 
+  describe 'Streamable HTTP transport' do
+    let(:headers) do
+      {
+        'Authorization' => "Bearer #{token}",
+        'CONTENT_TYPE' => 'application/json',
+        'Accept' => 'application/json, text/event-stream'
+      }
+    end
+
+    it 'completes initialization and lists tools after acknowledging the notification' do
+      initialization = post_rpc('initialize',
+                                { protocolVersion: '2025-11-25', capabilities: {},
+                                  clientInfo: { name: 'Probe', version: '1' } },
+                                headers: headers, id: 1)
+
+      expect(response).to have_http_status(:ok)
+      expect(initialization['id']).to eq(1)
+      expect(initialization.dig('result', 'protocolVersion')).to be_present
+
+      post '/api/v3/admin/mcp',
+           params: { jsonrpc: '2.0', method: 'notifications/initialized' }.to_json,
+           headers: headers
+
+      expect(response).to have_http_status(:accepted)
+      expect(response.body).to be_empty
+
+      listing = post_rpc('tools/list', headers: headers, id: 2)
+
+      expect(response).to have_http_status(:ok)
+      expect(listing['id']).to eq(2)
+      expect(listing.dig('result', 'tools')).to be_present
+    end
+
+    it 'rejects malformed JSON' do
+      post '/api/v3/admin/mcp', params: '{', headers: headers
+
+      expect(response).to have_http_status(:bad_request)
+    end
+  end
+
   # An agent acts for a person, so the only credential this endpoint takes is
   # that person's grant. A secret key authenticates the rest of the Admin API
   # and the CLI; here it would be a standing credential with nobody behind

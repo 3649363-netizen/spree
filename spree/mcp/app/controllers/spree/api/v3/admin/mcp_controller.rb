@@ -10,7 +10,7 @@ module Spree
         # through the concern every other admin endpoint uses, selects the
         # store the same way, and gets a server built for it alone.
         #
-        # Stateless: one JSON-RPC message per request, one JSON response, no
+        # Stateless: one JSON-RPC message per POST, no
         # session and no server-to-client stream, so any Puma worker answers
         # any request.
         #
@@ -37,7 +37,10 @@ module Spree
           skip_before_action :refuse_noncanonical_decimals
 
           def create
-            render json: server.handle_json(request.body.read), content_type: 'application/json'
+            response = server.handle_json(request.body.read)
+            return head :accepted if response.nil?
+
+            render json: response, content_type: 'application/json'
           end
 
           protected
